@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>ChronoLife Results Dashboard with Habits</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d59f2",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#0f0f0f",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(13, 89, 242, 0.3);
+        }
+        .text-neon {
+            text-shadow: 0 0 10px rgba(13, 89, 242, 0.5);
+        }
+        .habit-ring {
+            transform: rotate(-90deg);
+        }
+        .icon-glow-blue { filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.5)); }
+        .icon-glow-emerald { filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.5)); }
+        .icon-glow-violet { filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.5)); }
+        .icon-glow-amber { filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.5)); }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen font-display">
+    <nav class="border-b border-white/5 bg-background-light/50 dark:bg-background-dark/50 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="window.location.href='index.html'">
+                <div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+                    <span class="material-icons text-white text-sm">hourglass_empty</span>
+                </div>
+                <span class="text-xl font-bold tracking-tight">CHRONO<span class="text-primary">LIFE</span></span>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="flex bg-white/5 p-1 rounded-lg border border-white/10 hidden md:flex">
+                    <button class="px-4 py-1.5 rounded text-slate-400 text-sm font-medium hover:text-white transition-colors" onclick="window.location.href='dashboard.html'">Standard Time</button>
+                    <button class="px-4 py-1.5 rounded bg-primary text-white text-sm font-medium">Habits View</button>
+                </div>
+                 <nav class="hidden md:flex gap-4 text-sm font-medium text-slate-400">
+                     <a href="milestones.html" class="hover:text-white transition-colors">Milestones</a>
+                     <a href="review.html" class="hover:text-white transition-colors">Review</a>
+                </nav>
+                <button class="bg-primary hover:bg-primary/90 text-white px-6 py-2 rounded-lg font-semibold flex items-center gap-2 transition-all neon-glow" onclick="window.location.href='milestones.html'">
+                    <span class="material-icons text-sm">share</span>
+                    Share Your Life
+                </button>
+            </div>
+        </div>
+    </nav>
+    <main class="max-w-7xl mx-auto px-6 py-12">
+        <section class="mb-12">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h1 class="text-4xl font-bold mb-2 text-white">The Existence Dashboard</h1>
+                    <p class="text-slate-400">Precision tracking of your current temporal coordinates.</p>
+                </div>
+                <div class="text-right">
+                    <span class="text-xs uppercase tracking-[0.2em] text-primary font-bold">Live Status</span>
+                    <div class="flex items-center gap-2 text-green-500">
+                        <span class="relative flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                        </span>
+                        <span class="text-sm font-medium">System Active</span>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="glass-card p-8 rounded-xl relative overflow-hidden group">
+                    <div class="absolute -right-4 -top-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                        <span class="material-icons text-9xl text-white">calendar_today</span>
+                    </div>
+                    <p class="text-slate-400 text-sm uppercase tracking-widest mb-4">Days Alive</p>
+                    <div id="daysAlive" class="text-6xl font-bold text-white tracking-tighter tabular-nums text-neon">0</div>
+                </div>
+                <div class="glass-card p-8 rounded-xl relative overflow-hidden group">
+                    <p class="text-slate-400 text-sm uppercase tracking-widest mb-4">Hours</p>
+                    <div id="hoursAlive" class="text-6xl font-bold text-white tracking-tighter tabular-nums">0</div>
+                </div>
+                <div class="glass-card p-8 rounded-xl relative overflow-hidden group">
+                    <p class="text-slate-400 text-sm uppercase tracking-widest mb-4">Minutes</p>
+                    <div id="minutesAlive" class="text-6xl font-bold text-white tracking-tighter tabular-nums">0</div>
+                </div>
+                <div class="glass-card p-8 rounded-xl relative overflow-hidden group border-primary/20">
+                    <p class="text-primary text-sm uppercase tracking-widest mb-4 font-bold">Seconds</p>
+                    <div id="secondsAlive" class="text-6xl font-bold text-primary tracking-tighter tabular-nums">0</div>
+                </div>
+            </div>
+        </section>
+        <section class="mb-12">
+            <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+                <span class="material-icons text-emerald-500">verified_user</span>
+                Time Well Spent
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <!-- Meditated -->
+                <div class="glass-card p-5 rounded-xl flex items-center gap-4 group hover:bg-white/[0.05] transition-colors">
+                    <div class="relative flex-shrink-0 w-16 h-16">
+                        <svg class="habit-ring w-16 h-16">
+                            <circle class="text-white/5" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="3"></circle>
+                            <circle class="text-emerald-500 transition-all duration-500" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175.9" stroke-dashoffset="44" stroke-linecap="round" stroke-width="3"></circle>
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-emerald-500 icon-glow-emerald text-xl">self_improvement</span>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-widest text-slate-500 font-bold mb-1">Meditated</p>
+                        <h4 class="text-xl font-bold text-white">45 <span class="text-xs font-normal text-slate-500">mins</span></h4>
+                        <div class="flex items-center gap-1 mt-1">
+                            <span class="text-[10px] text-emerald-500">+12% vs avg</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Deep Work -->
+                <div class="glass-card p-5 rounded-xl flex items-center gap-4 group hover:bg-white/[0.05] transition-colors">
+                    <div class="relative flex-shrink-0 w-16 h-16">
+                        <svg class="habit-ring w-16 h-16">
+                            <circle class="text-white/5" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="3"></circle>
+                            <circle class="text-primary transition-all duration-500" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175.9" stroke-dashoffset="70" stroke-linecap="round" stroke-width="3"></circle>
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-primary icon-glow-blue text-xl">terminal</span>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-widest text-slate-500 font-bold mb-1">Deep Work</p>
+                        <h4 class="text-xl font-bold text-white">6.2 <span class="text-xs font-normal text-slate-500">hrs</span></h4>
+                        <div class="flex items-center gap-1 mt-1">
+                            <span class="text-[10px] text-primary">Daily Goal met</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Reading -->
+                <div class="glass-card p-5 rounded-xl flex items-center gap-4 group hover:bg-white/[0.05] transition-colors">
+                    <div class="relative flex-shrink-0 w-16 h-16">
+                        <svg class="habit-ring w-16 h-16">
+                            <circle class="text-white/5" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="3"></circle>
+                            <circle class="text-violet-500 transition-all duration-500" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175.9" stroke-dashoffset="120" stroke-linecap="round" stroke-width="3"></circle>
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-violet-500 icon-glow-violet text-xl">menu_book</span>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-widest text-slate-500 font-bold mb-1">Reading</p>
+                        <h4 class="text-xl font-bold text-white">32 <span class="text-xs font-normal text-slate-500">pages</span></h4>
+                        <div class="flex items-center gap-1 mt-1">
+                            <span class="text-[10px] text-slate-500">28 min session</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Physical -->
+                <div class="glass-card p-5 rounded-xl flex items-center gap-4 group hover:bg-white/[0.05] transition-colors">
+                    <div class="relative flex-shrink-0 w-16 h-16">
+                        <svg class="habit-ring w-16 h-16">
+                            <circle class="text-white/5" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="3"></circle>
+                            <circle class="text-amber-500 transition-all duration-500" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175.9" stroke-dashoffset="30" stroke-linecap="round" stroke-width="3"></circle>
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-amber-500 icon-glow-amber text-xl">fitness_center</span>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-widest text-slate-500 font-bold mb-1">Physical</p>
+                        <h4 class="text-xl font-bold text-white">1,240 <span class="text-xs font-normal text-slate-500">kcal</span></h4>
+                        <div class="flex items-center gap-1 mt-1">
+                            <span class="text-[10px] text-amber-500">Peak intensity</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="mb-12">
+            <div class="glass-card p-10 rounded-xl">
+                <div class="flex justify-between items-end mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold mb-1 text-white">Life Progress</h2>
+                        <p class="text-slate-400 text-sm">Calculated against an 80-year global average lifespan.</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-5xl font-bold text-white"><span id="lifeProgressPct">0</span><span class="text-primary">%</span></span>
+                    </div>
+                </div>
+                <div class="relative h-6 w-full bg-white/5 rounded-full overflow-hidden border border-white/10">
+                    <div id="lifeProgressBar" class="absolute top-0 left-0 h-full bg-gradient-to-r from-primary/40 to-primary w-[0%] rounded-full relative">
+                        <div class="absolute right-0 top-0 h-full w-2 bg-white/20 blur-sm"></div>
+                    </div>
+                    <div class="absolute top-0 left-1/4 h-full w-px bg-white/10"></div>
+                    <div class="absolute top-0 left-2/4 h-full w-px bg-white/10"></div>
+                    <div class="absolute top-0 left-3/4 h-full w-px bg-white/10"></div>
+                </div>
+                <div class="flex justify-between mt-4 text-xs text-slate-500 font-medium uppercase tracking-wider">
+                    <span>Birth (0)</span>
+                    <span>20 Years</span>
+                    <span>40 Years</span>
+                    <span>60 Years</span>
+                    <span>Legacy Point (80)</span>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+                <span class="material-icons text-primary">analytics</span>
+                Relative Perspectives
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Cosmic Motion -->
+                <div class="glass-card p-6 rounded-xl border-l-4 border-l-primary">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                            <span class="material-icons text-primary">public</span>
+                        </div>
+                        <span class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Orbital Travel</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-1">Space Traveled (Earth Orbit)</p>
+                    <h4 class="text-2xl font-bold text-white mb-4"><span id="statOrbital">0</span> <span class="text-sm font-normal text-slate-500">km</span></h4>
+                    <div class="w-full h-1 bg-white/5 rounded-full">
+                        <div class="w-2/3 h-full bg-primary rounded-full"></div>
+                    </div>
+                </div>
+                <!-- Sunrises -->
+                <div class="glass-card p-6 rounded-xl">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-amber-500/10 rounded-lg flex items-center justify-center">
+                            <span class="material-icons text-amber-500">wb_sunny</span>
+                        </div>
+                        <span class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Solar Cycles</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-1">Sunrises Witnessed</p>
+                    <h4 class="text-2xl font-bold text-white mb-4"><span id="statSunrises">0</span> <span class="text-sm font-normal text-slate-500">cycles</span></h4>
+                    <div class="w-full h-1 bg-white/5 rounded-full">
+                        <div class="w-1/2 h-full bg-amber-500 rounded-full"></div>
+                    </div>
+                </div>
+                <!-- Heartbeats -->
+                <div class="glass-card p-6 rounded-xl">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-rose-500/10 rounded-lg flex items-center justify-center">
+                            <span class="material-icons text-rose-500">favorite</span>
+                        </div>
+                        <span class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Biological Pulse</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-1">Est. Total Heartbeats</p>
+                    <h4 class="text-2xl font-bold text-white mb-4"><span id="statHeartbeats">0</span> <span class="text-sm font-normal text-slate-500">beats</span></h4>
+                    <div class="w-full h-1 bg-white/5 rounded-full">
+                        <div class="w-3/4 h-full bg-rose-500 rounded-full"></div>
+                    </div>
+                </div>
+                <!-- Breathing -->
+                <div class="glass-card p-6 rounded-xl">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-cyan-500/10 rounded-lg flex items-center justify-center">
+                            <span class="material-icons text-cyan-500">air</span>
+                        </div>
+                        <span class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Respiration</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-1">Total Breaths Taken</p>
+                    <h4 class="text-2xl font-bold text-white mb-4"><span id="statBreaths">0</span> <span class="text-sm font-normal text-slate-500">inhales</span></h4>
+                    <div class="w-full h-1 bg-white/5 rounded-full">
+                        <div class="w-1/3 h-full bg-cyan-500 rounded-full"></div>
+                    </div>
+                </div>
+                <!-- Sleep -->
+                <div class="glass-card p-6 rounded-xl">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-indigo-500/10 rounded-lg flex items-center justify-center">
+                            <span class="material-icons text-indigo-500">bedtime</span>
+                        </div>
+                        <span class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Unconscious State</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-1">Time Spent Dreaming</p>
+                    <h4 class="text-2xl font-bold text-white mb-4"><span id="statSleep">0</span> <span class="text-sm font-normal text-slate-500">years</span></h4>
+                    <div class="w-full h-1 bg-white/5 rounded-full">
+                        <div class="w-4/5 h-full bg-indigo-500 rounded-full"></div>
+                    </div>
+                </div>
+                <!-- Galactic Travel -->
+                <div class="glass-card p-6 rounded-xl">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-purple-500/10 rounded-lg flex items-center justify-center">
+                            <span class="material-icons text-purple-500">auto_awesome</span>
+                        </div>
+                        <span class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Galactic Motion</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-1">Distance through the Galaxy</p>
+                    <h4 class="text-2xl font-bold text-white mb-4"><span id="statGalaxy">0</span> <span class="text-sm font-normal text-slate-500">km</span></h4>
+                    <div class="w-full h-1 bg-white/5 rounded-full">
+                        <div class="w-1/4 h-full bg-purple-500 rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="mt-12">
+            <div class="glass-card rounded-xl overflow-hidden relative h-64 group">
+                <div class="absolute inset-0 bg-gradient-to-t from-background-dark to-transparent z-10 pointer-events-none"></div>
+                <img class="w-full h-full object-cover opacity-30 group-hover:scale-105 transition-transform duration-700" data-alt="Abstract night map with glowing blue network connections" data-location="Global Perspective" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKJbXOrfUphLCOk05H2Ng5aFd7skThcR5XQ4387soa_gHBUL4S8omOrhjP_mh39SyVL_xgFyh_G2VvIz1hlCJFcvQy3bZd8T08AnlMMgvPXGiG8V03Gfo60WniYd1qVwlhv-P4PC7LGd9ArVlc5f93IlTkn0E9YgjdKiqXHutch0Fkoh89_Za0BAzmxLMaOdyvWO_2D9R9Oa2y3iNtsHJsu6iugFSY6n_4prVE04ivHaMPyzA87_j6oUfG_jgeHfR7Rhughx96pco"/>
+                <div class="absolute bottom-6 left-6 z-20">
+                    <h3 class="text-xl font-bold text-white">Geospatial Footprint</h3>
+                    <p class="text-slate-400 text-sm">You have occupied space across 14 different coordinate zones.</p>
+                </div>
+                <div class="absolute top-6 right-6 z-20">
+                    <button class="bg-white/10 hover:bg-white/20 backdrop-blur-md px-4 py-2 rounded-lg text-sm transition-all border border-white/10 text-white">
+                        View Detailed Map
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="max-w-7xl mx-auto px-6 py-12 border-t border-white/5 mt-12">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-slate-500 text-sm">
+                © 2026 ChronoLife Analytics. All calculations are performed locally in your browser.
+            </div>
+            <div class="flex gap-8 text-xs text-slate-500 uppercase tracking-widest font-bold">
+                <a class="hover:text-primary transition-colors" href="privacy.html">Privacy Policy</a>
+                <a class="hover:text-primary transition-colors" href="#">Methodology</a>
+                <a class="hover:text-primary transition-colors" href="#">API Access</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="text-xs text-slate-600 font-medium">Build v2.4.1-Stable</span>
+                <div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+            </div>
+        </div>
+    </footer>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+             // Reusing the dashboard logic, as it shares most IDs
+             if (typeof initDashboard === 'function') {
+                initDashboard();
+             }
+        });
+    </script>
+</body>
+</html>

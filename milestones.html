@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>ChronoLife | Milestones &amp; Sharing</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#0d59f2",
+                "background-light": "#f5f6f8",
+                "background-dark": "#101622",
+              },
+              fontFamily: {
+                "display": ["Space Grotesk"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(13, 89, 242, 0.4);
+        }
+        .neon-border {
+            border: 1px solid rgba(13, 89, 242, 0.3);
+        }
+        .glass-card {
+            background: rgba(16, 22, 34, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .mesh-gradient {
+            background-color: #101622;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(13, 89, 242, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(13, 89, 242, 0.1) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(13, 89, 242, 0.05) 0px, transparent 50%);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 min-h-screen font-display">
+    <!-- Header Navigation -->
+    <header class="border-b border-primary/20 bg-background-light/50 dark:bg-background-dark/50 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-2 cursor-pointer" onclick="window.location.href='index.html'">
+                <div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+                    <span class="material-icons text-white text-xl">timer</span>
+                </div>
+                <span class="text-xl font-bold tracking-tighter uppercase">Chrono<span class="text-primary">Life</span></span>
+            </div>
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium tracking-widest uppercase">
+                <a class="hover:text-primary transition-colors" href="dashboard.html">Dashboard</a>
+                <a class="text-primary border-b-2 border-primary pb-1" href="#">Milestones</a>
+                <a class="hover:text-primary transition-colors" href="review.html">Analytics</a>
+                <a class="hover:text-primary transition-colors" href="#">Settings</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30">
+                    <span class="material-icons text-primary">person</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Sidebar: Upcoming Milestones -->
+        <aside class="lg:col-span-4 space-y-6">
+            <div>
+                <h2 class="text-2xl font-bold uppercase tracking-tight mb-2 flex items-center">
+                    <span class="material-icons text-primary mr-2">event_upcoming</span>
+                    Upcoming Milestones
+                </h2>
+                <p class="text-slate-500 text-sm">Synchronizing your life path with cosmic intervals.</p>
+            </div>
+            <!-- Milestone List -->
+            <div class="space-y-4">
+                <!-- Card 1 -->
+                <div class="bg-primary/5 border border-primary/20 p-5 rounded-lg relative overflow-hidden group hover:bg-primary/10 transition-all cursor-pointer">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-primary font-bold">Primary Event</span>
+                            <h3 id="m1Title" class="text-lg font-bold uppercase tracking-wide">Next 10k Day</h3>
+                        </div>
+                        <div class="text-right">
+                            <span id="m1Eta" class="text-xs text-slate-400 font-mono italic">Calculating...</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-4 gap-2 text-center">
+                        <div class="bg-background-dark/50 p-2 rounded border border-primary/10">
+                            <div id="m1Days" class="text-xl font-bold">-</div>
+                            <div class="text-[9px] uppercase text-slate-500">Days</div>
+                        </div>
+                        <div class="bg-background-dark/50 p-2 rounded border border-primary/10">
+                            <div id="m1Hrs" class="text-xl font-bold">-</div>
+                            <div class="text-[9px] uppercase text-slate-500">Hrs</div>
+                        </div>
+                        <div class="bg-background-dark/50 p-2 rounded border border-primary/10">
+                            <div id="m1Min" class="text-xl font-bold">-</div>
+                            <div class="text-[9px] uppercase text-slate-500">Min</div>
+                        </div>
+                        <div class="bg-background-dark/50 p-2 rounded border border-primary/10">
+                            <div id="m1Sec" class="text-xl font-bold text-primary">-</div>
+                            <div class="text-[9px] uppercase text-slate-500">Sec</div>
+                        </div>
+                    </div>
+                    <div class="mt-4 h-1 bg-primary/10 rounded-full overflow-hidden">
+                        <div id="m1ProgressBar" class="h-full bg-primary w-[0%] shadow-[0_0_8px_rgba(13,89,242,0.8)]"></div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-slate-800/20 border border-slate-700/50 p-5 rounded-lg hover:border-primary/30 transition-all cursor-pointer">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-base font-bold uppercase tracking-wide">Next Lunar Birthday</h3>
+                        <span class="material-icons text-slate-600 text-sm">schedule</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div id="m2Days" class="text-3xl font-light text-slate-300">-</div>
+                        <div class="text-[10px] uppercase tracking-widest text-slate-500 leading-tight">Days<br/>Remaining</div>
+                        <div class="flex-grow"></div>
+                        <div class="w-10 h-10 rounded-full border-2 border-primary/40 flex items-center justify-center">
+                            <span class="material-icons text-primary text-sm">brightness_3</span>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Card 3 -->
+                 <div class="bg-slate-800/20 border border-slate-700/50 p-5 rounded-lg hover:border-primary/30 transition-all cursor-pointer">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 id="m3Title" class="text-base font-bold uppercase tracking-wide">Next Billionth Sec</h3>
+                        <span class="material-icons text-slate-600 text-sm">timer_3</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div id="m3Days" class="text-3xl font-light text-slate-300">-</div>
+                        <div class="text-[10px] uppercase tracking-widest text-slate-500 leading-tight">Days<br/>Remaining</div>
+                        <div class="flex-grow"></div>
+                        <div class="w-10 h-10 rounded-full border-2 border-slate-700 flex items-center justify-center">
+                            <span class="material-icons text-slate-500 text-sm">bolt</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="w-full py-4 border-2 border-dashed border-slate-700 rounded-lg text-slate-500 uppercase tracking-widest text-xs font-bold hover:border-primary/50 hover:text-primary transition-all">
+                + Add Custom Milestone
+            </button>
+        </aside>
+        <!-- Main: Card Preview & Sharing -->
+        <section class="lg:col-span-8 flex flex-col">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h1 class="text-3xl font-bold uppercase tracking-tight">Share Your Legacy</h1>
+                    <p class="text-slate-500 text-sm">Generate a high-fidelity snapshot of your current life metrics.</p>
+                </div>
+                <div class="flex bg-slate-800/50 p-1 rounded-lg border border-slate-700">
+                    <button class="px-4 py-1.5 bg-primary text-white text-xs font-bold uppercase tracking-wider rounded">Card</button>
+                    <button class="px-4 py-1.5 text-slate-400 text-xs font-bold uppercase tracking-wider rounded">Story</button>
+                    <button class="px-4 py-1.5 text-slate-400 text-xs font-bold uppercase tracking-wider rounded">Minimal</button>
+                </div>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+                <!-- Life Card Preview Container -->
+                <div class="relative flex justify-center">
+                    <!-- Neon Pulse Accent -->
+                    <div class="absolute -inset-4 border border-primary/20 rounded-xl pointer-events-none opacity-50"></div>
+                    <!-- The Life Card -->
+                    <div class="w-[340px] aspect-[9/16] relative rounded-xl overflow-hidden shadow-2xl neon-glow mesh-gradient border border-primary/40">
+                        <!-- Top Navigation/Logo -->
+                        <div class="absolute top-8 left-8 right-8 flex justify-between items-center z-10">
+                            <div class="text-[10px] font-bold tracking-[0.3em] uppercase opacity-60">CHRONOLIFE // ANALYSIS</div>
+                            <div class="w-6 h-6 border border-primary/50 rounded-full flex items-center justify-center">
+                                <span class="material-icons text-[10px] text-primary">circle</span>
+                            </div>
+                        </div>
+                        <!-- Content Overlay -->
+                        <div class="absolute inset-0 p-8 flex flex-col justify-end bg-gradient-to-t from-background-dark via-transparent to-transparent">
+                            <div class="mb-12">
+                                <div class="text-primary text-[10px] uppercase tracking-widest font-bold mb-2">Subject Identity</div>
+                                <h4 id="cardName" class="text-5xl font-black uppercase tracking-tighter mb-4 leading-none text-white">USER<br/>NAME</h4>
+                                <div class="w-12 h-1 bg-primary mb-8"></div>
+                                <div class="space-y-6">
+                                    <div>
+                                        <div class="text-slate-500 text-[9px] uppercase tracking-[0.2em] mb-1 font-bold">Temporal Existence</div>
+                                        <div class="flex items-baseline space-x-2">
+                                            <span id="cardDays" class="text-4xl font-bold text-white tracking-tight">0</span>
+                                            <span class="text-sm uppercase text-primary font-bold tracking-widest">Days</span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="text-slate-500 text-[9px] uppercase tracking-[0.2em] mb-2 font-bold">Lifespan Progression // <span id="cardProgress">0</span>%</div>
+                                        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden border border-white/5">
+                                            <div id="cardProgressBar" class="h-full bg-primary w-[0%] shadow-[0_0_10px_#0d59f2]"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="border-t border-white/10 pt-6 flex justify-between items-end">
+                                <div>
+                                    <div class="text-slate-400 text-[8px] uppercase tracking-[0.2em] italic mb-1">Current Motto</div>
+                                    <div class="text-[11px] font-medium tracking-wide uppercase italic text-gray-300">"Time is the ultimate currency."</div>
+                                </div>
+                                <div class="w-12 h-12">
+                                    <img alt="QR Code" class="w-full h-full opacity-80 contrast-125 brightness-110" data-alt="Cyberpunk style QR code linking to profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBZrHoXHnTSyzRgO36iLc990vi-lCW8ZSeIr02H8nJ6k9-EDWZn9SPv7zS4p8OtY5cfsRoXGkb5qbizigJK1FAEt2Ol1mmRbEWN0Wdn97dviLaBiXT-jv8clchMsOl05mGsD2oWTnpbBlrOQeFuu-Gerdt8-XmDQKSFcCsDUtsEvdH-9G9_hHuGndxOgUs2Y7xsSPKQ6tH9iIFRDiaVRUUzFPkV8TFySHccWW7orW83tAbi5oBKf5T0pSJ9gwpn2s9vy8YaUJParI"/>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Subtle Grain Overlay -->
+                        <div class="absolute inset-0 pointer-events-none opacity-[0.03] bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]"></div>
+                    </div>
+                </div>
+                <!-- Sharing Options -->
+                <div class="space-y-8">
+                    <!-- ... existing sharing buttons ... -->
+                    <div class="space-y-4">
+                        <label class="text-[10px] uppercase tracking-[0.3em] font-bold text-slate-500">Fast Share</label>
+                         <div class="grid grid-cols-2 gap-3">
+                            <button class="flex items-center justify-center space-x-3 bg-[#25D366]/10 border border-[#25D366]/30 py-4 rounded-lg hover:bg-[#25D366]/20 transition-all text-white">
+                                <span class="text-xs font-bold uppercase tracking-widest">WhatsApp</span>
+                            </button>
+                            <button class="flex items-center justify-center space-x-3 bg-[#E1306C]/10 border border-[#E1306C]/30 py-4 rounded-lg hover:bg-[#E1306C]/20 transition-all text-white">
+                                <span class="text-xs font-bold uppercase tracking-widest">Instagram</span>
+                            </button>
+                        </div>
+                    </div>
+                     <div class="p-6 bg-primary/5 border border-primary/20 rounded-xl">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-primary/20 p-2 rounded">
+                                <span class="material-icons text-primary text-xl">verified_user</span>
+                            </div>
+                            <div>
+                                <h5 class="text-xs font-bold uppercase tracking-wider mb-1 text-white">Encrypted Generation</h5>
+                                <p class="text-[11px] text-slate-500 leading-relaxed">Your data is processed on-device. Generating this card does not expose your birthday or specific metrics to third-party tracking algorithms.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="max-w-7xl mx-auto px-6 py-12 mt-12 border-t border-slate-800/50">
+        <div class="flex flex-col md:flex-row justify-between items-center text-slate-600 text-[10px] uppercase tracking-[0.3em] font-bold">
+            <div class="mb-4 md:mb-0">© 2026 ChronoLife Systems Inc.</div>
+            <div class="flex space-x-8">
+                <a class="hover:text-primary" href="privacy.html">Privacy Protocol</a>
+                <a class="hover:text-primary" href="#">API Access</a>
+                <a class="hover:text-primary" href="#">Enterprise</a>
+            </div>
+            <div class="mt-4 md:mt-0 flex items-center">
+                <span class="w-2 h-2 bg-green-500 rounded-full mr-2 shadow-[0_0_8px_#22c55e]"></span>
+                System Operational
+            </div>
+        </div>
+    </footer>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+             if (typeof initMilestones === 'function') {
+                initMilestones();
+             }
+        });
+    </script>
+</body>
+</html>

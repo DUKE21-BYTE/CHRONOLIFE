@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>ChronoLife Results Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#6366f1", // Indigo-500
+                        "background-light": "#f8fafc",
+                        "background-dark": "#0f172a", // Slate-900
+                        "surface-dark": "#1e293b", // Slate-800
+                        "surface-card": "rgba(30, 41, 59, 0.4)",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "2xl": "1.5rem",
+                        full: "9999px",
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: #0f172a;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .text-premium-gradient {
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen font-display">
+    <!-- Navigation -->
+    <nav class="border-b border-slate-700/30 bg-background-dark/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 h-14 md:h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="window.location.href='index.html'">
+                <div class="w-8 h-8 bg-primary/20 border border-primary/50 rounded flex items-center justify-center">
+                    <span class="material-icons text-primary text-sm">hourglass_bottom</span>
+                </div>
+                <span class="text-lg md:text-xl font-bold tracking-tight text-white">CHRONO<span class="text-primary">LIFE</span></span>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="hidden md:flex bg-surface-dark/50 p-1 rounded-lg border border-slate-700/50">
+                    <button class="px-3 py-1 text-xs font-medium rounded bg-surface-dark text-white border border-slate-600/50 shadow-sm">Standard</button>
+                    <button class="px-3 py-1 text-xs font-medium rounded text-slate-400 hover:text-white transition-colors" onclick="window.location.href='habits.html'">Habits</button>
+                    <button class="px-3 py-1 text-xs font-medium rounded text-slate-400 hover:text-white transition-colors" onclick="window.location.href='milestones.html'">Milestones</button>
+                </div>
+                <!-- Mobile Menu Button (Simplified for this SPA) -->
+                <button class="md:hidden p-2 text-slate-400">
+                    <span class="material-icons">menu</span>
+                </button>
+                <button class="hidden md:flex bg-primary hover:bg-primary/90 text-white px-4 py-1.5 rounded-lg text-xs font-bold items-center gap-2 transition-all shadow-lg shadow-primary/20" onclick="window.location.href='milestones.html'">
+                    <span class="material-icons text-xs">share</span>
+                    Share
+                </button>
+            </div>
+        </div>
+    </nav>
+    <main class="max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-12">
+        <!-- Hero Counter Section -->
+        <section class="mb-8 md:mb-12">
+            <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 md:mb-8 gap-4">
+                <div>
+                    <h1 class="text-2xl md:text-4xl font-bold mb-1 text-white tracking-tight">Existence Dashboard</h1>
+                    <p class="text-slate-400 text-xs md:text-sm">Precision tracking of your temporal coordinates.</p>
+                </div>
+                <div class="flex items-center gap-2 bg-surface-dark/50 px-3 py-1.5 rounded-full border border-slate-700/50 w-fit">
+                    <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                    <span class="text-xs font-medium text-emerald-400 uppercase tracking-wider">System Active</span>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <!-- Days Alive -->
+                <div class="glass-card p-5 md:p-6 rounded-xl relative overflow-hidden group">
+                    <div class="flex justify-between items-start mb-2">
+                         <p class="text-slate-500 text-[10px] uppercase tracking-widest font-bold">Days Alive</p>
+                         <span class="material-icons text-slate-700 opacity-50 group-hover:text-primary/50 transition-colors">calendar_today</span>
+                    </div>
+                    <div id="daysAlive" class="text-4xl md:text-5xl font-bold text-white tracking-tighter tabular-nums">0</div>
+                </div>
+                <!-- Hours -->
+                <div class="glass-card p-5 md:p-6 rounded-xl relative overflow-hidden group">
+                     <p class="text-slate-500 text-[10px] uppercase tracking-widest mb-1 font-bold">Hours</p>
+                    <div id="hoursAlive" class="text-3xl md:text-4xl font-bold text-white tracking-tighter tabular-nums text-slate-200">0</div>
+                </div>
+                <!-- Minutes -->
+                <div class="glass-card p-5 md:p-6 rounded-xl relative overflow-hidden group">
+                     <p class="text-slate-500 text-[10px] uppercase tracking-widest mb-1 font-bold">Minutes</p>
+                    <div id="minutesAlive" class="text-3xl md:text-4xl font-bold text-white tracking-tighter tabular-nums text-slate-200">0</div>
+                </div>
+                <!-- Seconds -->
+                <div class="glass-card p-5 md:p-6 rounded-xl relative overflow-hidden group border-primary/20">
+                     <p class="text-primary text-[10px] uppercase tracking-widest mb-1 font-bold">Seconds</p>
+                    <div id="secondsAlive" class="text-4xl md:text-5xl font-bold text-primary tracking-tighter tabular-nums">0</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Life Progress Section -->
+        <section class="mb-8 md:mb-12">
+            <div class="glass-card p-6 md:p-8 rounded-xl">
+                <div class="flex justify-between items-end mb-4 md:mb-6">
+                    <div>
+                        <h2 class="text-lg md:text-xl font-bold text-white">Life Progress</h2>
+                        <p class="text-slate-500 text-xs">Based on 80-year global average.</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-3xl md:text-4xl font-bold text-white"><span id="lifeProgressPct">0</span><span class="text-primary text-xl">%</span></span>
+                    </div>
+                </div>
+                <div class="relative h-4 w-full bg-slate-800/50 rounded-full overflow-hidden border border-white/5">
+                    <div id="lifeProgressBar" class="absolute top-0 left-0 h-full bg-primary w-[0%] rounded-full transition-all duration-1000 shadow-[0_0_10px_rgba(99,102,241,0.5)]">
+                    </div>
+                </div>
+                <div class="flex justify-between mt-3 text-[10px] text-slate-600 font-bold uppercase tracking-wider">
+                    <span>Birth</span>
+                    <span>40y (Midpoint)</span>
+                    <span>80y (Legacy)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fun Facts / Vital Trivia -->
+        <section class="mb-8 md:mb-12">
+            <h3 class="text-lg font-bold mb-4 md:mb-6 flex items-center gap-2 text-white">
+                <span class="material-icons text-emerald-500 text-sm">health_and_safety</span>
+                Vital Trivia
+            </h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+                 <!-- Blinks -->
+                 <div class="glass-card p-4 rounded-lg border-l-2 border-l-emerald-500 bg-emerald-500/5">
+                    <p class="text-emerald-500 text-[10px] uppercase tracking-widest font-bold mb-1">Total Blinks</p>
+                    <div id="statBlinks" class="text-xl md:text-2xl font-bold text-white tabular-nums">-</div>
+                    <p class="text-[10px] text-slate-500 mt-1">Based on 15/min</p>
+                </div>
+                <!-- Steps Flow -->
+                <div class="glass-card p-4 rounded-lg border-l-2 border-l-amber-500 bg-amber-500/5">
+                    <p class="text-amber-500 text-[10px] uppercase tracking-widest font-bold mb-1">Approx. Steps</p>
+                    <div id="statSteps" class="text-xl md:text-2xl font-bold text-white tabular-nums">-</div>
+                    <p class="text-[10px] text-slate-500 mt-1">~5 laps of Earth</p>
+                </div>
+                <!-- Hair Growth -->
+                <div class="glass-card p-4 rounded-lg border-l-2 border-l-pink-500 bg-pink-500/5">
+                     <p class="text-pink-500 text-[10px] uppercase tracking-widest font-bold mb-1">Hair Grown</p>
+                    <div id="statHair" class="text-xl md:text-2xl font-bold text-white tabular-nums">-</div>
+                    <p class="text-[10px] text-slate-500 mt-1">Meters total</p>
+                </div>
+                 <!-- Fluid Pumped -->
+                 <div class="glass-card p-4 rounded-lg border-l-2 border-l-red-500 bg-red-500/5">
+                    <p class="text-red-500 text-[10px] uppercase tracking-widest font-bold mb-1">Blood Pumped</p>
+                   <div id="statBlood" class="text-xl md:text-2xl font-bold text-white tabular-nums">-</div>
+                   <p class="text-[10px] text-slate-500 mt-1">Mega Liters</p>
+               </div>
+            </div>
+        </section>
+
+        <!-- Perspective Cards Grid -->
+        <section>
+            <h3 class="text-lg font-bold mb-4 md:mb-6 flex items-center gap-2 text-white">
+                <span class="material-icons text-primary text-sm">public</span>
+                Cosmic Perspectives
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+                <!-- Cosmic Motion -->
+                <div class="glass-card p-5 rounded-xl border-t-2 border-t-primary">
+                    <div class="flex items-start justify-between mb-2">
+                        <span class="text-[10px] text-primary uppercase tracking-widest font-bold">Orbital Travel</span>
+                        <span class="material-icons text-primary/50 text-base">rocket_launch</span>
+                    </div>
+                    <h4 class="text-2xl font-bold text-white mb-1"><span id="statOrbital">0</span> <span class="text-sm font-normal text-slate-500">M km</span></h4>
+                    <p class="text-slate-500 text-xs">Distance traveled around the Sun.</p>
+                </div>
+                <!-- Sunrises -->
+                <div class="glass-card p-5 rounded-xl border-t-2 border-t-amber-500">
+                    <div class="flex items-start justify-between mb-2">
+                        <span class="text-[10px] text-amber-500 uppercase tracking-widest font-bold">Solar Cycles</span>
+                        <span class="material-icons text-amber-500/50 text-base">wb_sunny</span>
+                    </div>
+                    <h4 class="text-2xl font-bold text-white mb-1"><span id="statSunrises">0</span></h4>
+                    <p class="text-slate-500 text-xs">Total sunrises since birth.</p>
+                </div>
+                 <!-- Martian Age -->
+                 <div class="glass-card p-5 rounded-xl border-t-2 border-t-orange-600">
+                    <div class="flex items-start justify-between mb-2">
+                        <span class="text-[10px] text-orange-600 uppercase tracking-widest font-bold">Martian Age</span>
+                        <span class="material-icons text-orange-600/50 text-base">public</span>
+                    </div>
+                    <h4 class="text-2xl font-bold text-white mb-1"><span id="statMartian">0</span> <span class="text-sm font-normal text-slate-500">years</span></h4>
+                    <p class="text-slate-500 text-xs">Your age if born on Mars.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-7xl mx-auto px-6 py-8 md:py-12 border-t border-slate-800/50 mt-8">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-slate-500 text-xs">
+                © 2026 ChronoLife. Calculated locally.
+            </div>
+            <div class="flex gap-6 text-[10px] text-slate-500 uppercase tracking-widest font-bold">
+                <a class="hover:text-primary transition-colors" href="privacy.html">Privacy</a>
+                <a class="hover:text-primary transition-colors" href="#">Manifesto</a>
+            </div>
+        </div>
+    </footer>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+             if (typeof initDashboard === 'function') {
+                initDashboard();
+             }
+        });
+    </script>
+</body>
+</html>
